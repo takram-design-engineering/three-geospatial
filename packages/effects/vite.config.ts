@@ -8,6 +8,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
 
+import { createDeclarationImportResolver } from '../../tools/resolveDeclarationImports'
+
 export default defineConfig({
   root: __dirname,
   cacheDir: '../../node_modules/.vite/packages/effects',
@@ -20,6 +22,10 @@ export default defineConfig({
       entryRoot: 'src',
       tsconfigPath: path.join(__dirname, 'tsconfig.lib.json'),
       pathsToAliases: false,
+      beforeWriteFile: createDeclarationImportResolver(
+        path.join(__dirname, 'src'),
+        path.join(__dirname, '../../dist/packages/effects/types')
+      ),
       afterDiagnostic: diagnostics => {
         diagnostics.forEach(diagnostic => {
           console.warn(diagnostic)
